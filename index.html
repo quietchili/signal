@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PULSE</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <div id="start_screen" class="game-screen">
+        <h1>PULSE</h1>
+        
+        <div id="instructions">
+            Travel the map to find the <strong>exit</strong> while avoiding <strong>enemies</strong>.
+        </div>
+
+        <div id="controls">
+            <div class="control-group">
+                <span class="keys"><kbd>WASD</kbd> or <kbd>ARROWS</kbd></span>
+                <span class="action">Move</span>
+            </div>
+            
+            <div class="control-group">
+                <span class="keys"><kbd>SPACE</kbd></span>
+                <span class="action">Pulse Radar</span>
+            </div>
+
+            <div class="control-group">
+                <span class="action">Music</span>
+                <input type="range" id="music_slider" min="0" max="1" step="0.01" value="0.5">
+            </div>
+            
+            <div class="control-group">
+                <span class="action">SFX</span>
+                <input type="range" id="sfx_slider" min="0" max="1" step="0.01" value="0.5">
+            </div>
+        </div>
+
+        <div class="button-row">
+            <button id="easy_button" class="mode-button">Easy</button>
+            <button id="hard_button" class="mode-button">Hard</button>
+        </div>
+    </div>
+
+    <div id="end_screen" class="game-screen" style="display: none;">
+        <h1>TERMINATED</h1>
+        <div id="instructions">
+            Your signal has been lost in the void.
+        </div>
+        <button id="retry_button" class="menu-button">RESTART</button>
+    </div>
+
+    <div id="win_screen" class="game-screen" style="display: none;">
+        <h1 class="win-title">ESCAPE SUCCESS</h1>
+        <div id="instructions">
+            You found the exit and escaped the void.
+        </div>
+        <div class="button-row" id="win_button_container">
+            <button id="win_retry_button" class="menu-button">Play Again</button>
+            <button id="win_hard_button" class="mode-button" style="display: none;">Hard Mode</button>
+        </div>
+    </div>
+
+    <canvas id="myCanvas"></canvas>
+
+    <script src="index.js"></script>
+</body>
+</html>
